@@ -1,7 +1,7 @@
 # Phonetic-Aligned Adaptive WPE for Speech Dereverberation
 
 > **Prosody-Enhanced, Room-Specific Phoneme-Aware Dereverberation**  
-> CS/ECE Final Project — December 2026
+> SAL Final Project — December 2026
 
 ## Overview
 
@@ -28,14 +28,11 @@ Standard WPE (Weighted Prediction Error) uses a **fixed filter order K=10** for 
 
 ```
 adaptive-wpe-dereverberation/
-├── SAL_combined_final.py     # Main code — full pipeline (Colab notebook)
+├── SAL_combined_final.ipynb  # Main code — full pipeline (Colab notebook)
 ├── inference.py              # Run adaptive WPE on a single audio file
 ├── evaluate.py               # Evaluate enhanced audio with all 13 metrics
 ├── requirements.txt          # All Python dependencies
-├── checkpoints/
-│   └── best_config.json      # Best K values and room-specific model config
-├── results/
-│   └── results_combined.json # Full experiment results (100 files × 3 rooms)
+├── best_config.json      # Best K values and room-specific model config
 └── README.md                 # This file
 ```
 
