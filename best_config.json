@@ -1,0 +1,111 @@
+{
+  "description": "Best K values and model configuration for Phonetic-Aligned Adaptive WPE",
+  "version": "SAL_combined_final_v3",
+  "date": "December 2026",
+
+  "room_dispatch": {
+    "small":  "standard_wpe_K10",
+    "medium": "v3_9class_prosody",
+    "large":  "v2_5class_prosody"
+  },
+
+  "K_VALUES_MID_PROJECT": {
+    "note": "Phase 1 (Mid-project) — 4-class phoneme-only model, same for all rooms",
+    "V": 10,
+    "P": 15,
+    "F": 6,
+    "N": 8
+  },
+
+  "K_VALUES_V2_BASE": {
+    "note": "Phase 2 V2 model (Large room RT60=0.9s) — 5-class safe prosody",
+    "V":  10,
+    "VU":  4,
+    "N":   8,
+    "F":   6,
+    "P":  15
+  },
+
+  "K_VALUES_V3_BASE": {
+    "note": "Phase 2 V3 model (Medium room RT60=0.6s) — 9-class allophone + prosody",
+    "V_str":  13,
+    "V_uns":   8,
+    "VU":      4,
+    "P_asp":  18,
+    "P_una":  12,
+    "F_vcd":   8,
+    "F_uvd":   6,
+    "N":       8
+  },
+
+  "rt60_scaling": {
+    "formula": "K_final = round(K_base * RT60 / 0.6)",
+    "reference_rt60": 0.6,
+    "examples": {
+      "small_RT60_0.3s":  "K_P=8,  K_F=3,  K_V=5,  K_N=4,  K_VU=2",
+      "medium_RT60_0.6s": "K_P=15, K_F=6,  K_V=10, K_N=8,  K_VU=4",
+      "large_RT60_0.9s":  "K_P=22, K_F=9,  K_V=15, K_N=12, K_VU=6"
+    }
+  },
+
+  "blend_weights": {
+    "note": "70/20/7/3% from optimal K to furthest K — prevents click artifacts",
+    "optimal": 0.70,
+    "next_closest": 0.20,
+    "next": 0.07,
+    "furthest": 0.03
+  },
+
+  "wpe_parameters": {
+    "delay": 3,
+    "iterations": 3,
+    "hop_length": 256,
+    "n_fft": 512,
+    "sample_rate": 16000
+  },
+
+  "prosody_parameters": {
+    "VU_energy_threshold": 0.05,
+    "stressed_vowel_energy_threshold": 0.35,
+    "blend_lookahead_fast_speech":   1,
+    "blend_lookahead_normal_speech": 2,
+    "blend_lookahead_slow_speech":   4,
+    "fast_speech_threshold_ph_per_s": 18,
+    "slow_speech_threshold_ph_per_s": 12,
+    "pyin_fmin_hz": 65.0,
+    "pyin_fmax_hz": 500.0
+  },
+
+  "models_used": {
+    "phoneme_classifier": "facebook/wav2vec2-lv-60-espeak-cv-ft",
+    "wav2vec2_layer_v2":  "final_logits",
+    "wav2vec2_layer_v3":  "hidden_states[9]",
+    "asr_for_wer":        "openai/whisper-base",
+    "wpe_library":        "nara_wpe"
+  },
+
+  "wper_weights": {
+    "note": "Phoneme perceptual vulnerability weights for WMCD metric",
+    "V":  1.0,
+    "VU": 0.5,
+    "N":  1.2,
+    "F":  1.3,
+    "P":  1.5
+  },
+
+  "results_summary": {
+    "large_room_v2": {
+      "win_rate": "13/13",
+      "WER_improvement_pct": -3.0,
+      "MCD_fricative_improvement_pct": -2.6,
+      "WMCD_improvement_pct": -1.2
+    },
+    "medium_room_v3": {
+      "win_rate": "11/13",
+      "WER_improvement_pct": -7.4,
+      "MCD_fricative_improvement_pct": -0.9,
+      "WMCD_improvement_pct": -0.5
+    },
+    "total_metric_room_slots": "24/26 improved"
+  }
+}

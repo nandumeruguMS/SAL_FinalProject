@@ -1,0 +1,37 @@
+# ==============================================================
+# requirements.txt
+# Phonetic-Aligned Adaptive WPE for Speech Dereverberation
+# ==============================================================
+
+# Core audio processing
+librosa==0.9.2
+soundfile==0.12.1
+numpy==1.24.4
+
+# WPE dereverberation
+nara_wpe==0.0.9
+
+# Room acoustics simulation
+pyroomacoustics==0.7.3
+
+# Speech quality metrics
+pesq==0.0.4
+pystoi==0.3.3
+jiwer==3.0.3
+
+# ASR (transcription for WER)
+openai-whisper==20231117
+
+# Phoneme classifier
+torch==2.0.1
+torchvision==0.15.2
+torchaudio==2.0.2
+transformers==4.31.0
+phonemizer==3.2.1
+
+# Edit distance (for WER)
+editdistance==0.6.3
+
+# Utilities
+tqdm==4.65.0
+matplotlib==3.7.2
